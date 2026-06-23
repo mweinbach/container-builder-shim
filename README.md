@@ -17,7 +17,7 @@
 - **ContentStore:** Retrieves and caches build dependencies like base images and layers.
 - **Exporter:** Provides the final built image, including metadata and manifests.
 - **IO Stream:** Streams real-time build logs and progress updates.
-- **Opt-in SSH Agent Forwarding:** The NativeContainers `0.12.0-nc.1` fork can expose the builder's forwarded `SSH_AUTH_SOCK` as BuildKit agent ID `default` without accepting private-key files or bytes.
+- **Opt-in SSH Agent Forwarding:** The NativeContainers `0.12.0-nc.2` fork can expose the builder's forwarded `SSH_AUTH_SOCK` as BuildKit agent ID `default` without accepting private-key files or bytes.
 
 ## How It Works
 

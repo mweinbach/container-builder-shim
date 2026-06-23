@@ -1,9 +1,9 @@
 # NativeContainers release builds override these with reviewed immutable
 # linux/arm64 manifest digests. The defaults are pinned to the manifests used
-# for 0.12.0-nc.1 so an unqualified release build cannot drift with a tag.
+# for 0.12.0-nc.2 so an unqualified release build cannot drift with a tag.
 ARG GO_IMAGE=docker.io/library/golang@sha256:947ae3b0cd304e36f40d31b5fb462fdcfa8dbed9578c376d0212bbb7b5b5fbb7
 ARG FINAL_IMAGE=docker.io/moby/buildkit@sha256:59795d5a98a9e12ddf49567fcd1976a30f2d2a60ef469c2f9cedb9e5e3251b25
-ARG GIT_TAG=0.12.0-nc.1
+ARG GIT_TAG=0.12.0-nc.2
 ARG SOURCE_REVISION=unknown
 ARG SOURCE_DATE_EPOCH=0
 

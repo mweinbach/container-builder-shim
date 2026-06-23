@@ -15,7 +15,7 @@
 
 set -euo pipefail
 
-readonly VERSION="0.12.0-nc.1"
+readonly VERSION="0.12.0-nc.2"
 readonly GO_IMAGE="docker.io/library/golang@sha256:947ae3b0cd304e36f40d31b5fb462fdcfa8dbed9578c376d0212bbb7b5b5fbb7"
 readonly FINAL_IMAGE="docker.io/moby/buildkit@sha256:59795d5a98a9e12ddf49567fcd1976a30f2d2a60ef469c2f9cedb9e5e3251b25"
 readonly PLATFORM="linux/arm64"

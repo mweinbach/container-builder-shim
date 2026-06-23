@@ -62,7 +62,7 @@ const (
 	KeyBuildArgs = "build-args"
 	// RUN --mount=type=secret,... id:value pairs passed to the Dockerfile.
 	KeySecrets = "secrets"
-	// BuildKit SSH agent IDs to expose to RUN --mount=type=ssh. The nc.1
+	// BuildKit SSH agent IDs to expose to RUN --mount=type=ssh. The nc.2
 	// protocol accepts only the ID "default" and never accepts socket or key
 	// paths from request metadata.
 	KeySSH = "ssh"

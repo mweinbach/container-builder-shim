@@ -33,7 +33,7 @@ import (
 )
 
 const (
-	testVersion    = "0.12.0-nc.1"
+	testVersion    = "0.12.0-nc.2"
 	testRevision   = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 	testGoImage    = "docker.io/library/golang@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 	testFinalImage = "docker.io/moby/buildkit@sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
