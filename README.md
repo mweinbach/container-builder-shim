@@ -17,6 +17,7 @@
 - **ContentStore:** Retrieves and caches build dependencies like base images and layers.
 - **Exporter:** Provides the final built image, including metadata and manifests.
 - **IO Stream:** Streams real-time build logs and progress updates.
+- **Opt-in SSH Agent Forwarding:** The NativeContainers `0.12.0-nc.1` fork can expose the builder's forwarded `SSH_AUTH_SOCK` as BuildKit agent ID `default` without accepting private-key files or bytes.
 
 ## How It Works
 
@@ -49,7 +50,10 @@ flowchart LR
 4. containerization processes the build.
 5. Build output and metadata flow back through container-builder-shim to BuildKit.
 
+## NativeContainers fork
+
+The NativeContainers fork contract, provenance, and pinned image build procedure are documented in [NATIVECONTAINERS.md](NATIVECONTAINERS.md).
+
 ## Contributing
 
 Contributions to Containerization are welcomed and encouraged. Please see our [main contributing guide](https://github.com/apple/containerization/blob/main/CONTRIBUTING.md) for more information.
-

@@ -28,4 +28,6 @@ var (
 	ErrNoBuildDirectives         = fmt.Errorf("no build directives")
 	ErrInvalidImageContextFormat = fmt.Errorf("image resolver: image name format is invalid")
 	ErrInvalidProgress           = fmt.Errorf("build arg progress value is invalid")
+	ErrInvalidSSHID              = fmt.Errorf("invalid SSH agent ID")
+	ErrSSHAgentSocketUnavailable = fmt.Errorf("SSH agent socket is unavailable")
 )

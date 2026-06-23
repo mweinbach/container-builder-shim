@@ -29,8 +29,6 @@ import (
 	"github.com/containerd/containerd/v2/core/content"
 	"github.com/moby/buildkit/client"
 	"github.com/moby/buildkit/cmd/buildctl/build"
-	"github.com/moby/buildkit/session"
-	"github.com/moby/buildkit/session/secrets/secretsprovider"
 	"github.com/sirupsen/logrus"
 	"github.com/tonistiigi/go-csvvalue"
 	"google.golang.org/grpc"
@@ -123,14 +121,16 @@ func Build(ctx context.Context, opts *BOpts) error {
 		return err
 	}
 
+	attachables, err := sessionAttachables(opts)
+	if err != nil {
+		return err
+	}
+
 	solveOpt := client.SolveOpt{
-		Exports:      exportsWithOutput,
-		CacheImports: cacheImports,
-		CacheExports: cacheExports,
-		Session: []session.Attachable{
-			opts.FSSync,
-			secretsprovider.FromMap(opts.Secrets),
-		},
+		Exports:       exportsWithOutput,
+		CacheImports:  cacheImports,
+		CacheExports:  cacheExports,
+		Session:       attachables,
 		FrontendAttrs: map[string]string{},
 	}
 	solveOpt.OCIStores = map[string]content.Store{

@@ -110,6 +110,10 @@ check-licenses:
 image: build-linux
 	container build -t $(BINARY_NAME):$(GIT_TAG) .
 
+.PHONY: package-nativecontainers-image
+package-nativecontainers-image: ## Build and verify the pinned NativeContainers OCI image artifact.
+	./scripts/package-nativecontainers-image.sh
+
 .PHONY: release
 release: fmt vet lint test build-linux docker-image
 
@@ -117,4 +121,3 @@ release: fmt vet lint test build-linux docker-image
 clean:
 	$(GO) clean
 	rm -rf $(BUILD_DIR) coverage.out
-

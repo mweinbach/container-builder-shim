@@ -62,6 +62,10 @@ const (
 	KeyBuildArgs = "build-args"
 	// RUN --mount=type=secret,... id:value pairs passed to the Dockerfile.
 	KeySecrets = "secrets"
+	// BuildKit SSH agent IDs to expose to RUN --mount=type=ssh. The nc.1
+	// protocol accepts only the ID "default" and never accepts socket or key
+	// paths from request metadata.
+	KeySSH = "ssh"
 	// Cache import sources.
 	KeyCacheIn = "cache-in"
 	// Cache export destinations.
@@ -94,6 +98,7 @@ type BOpts struct {
 	Target         string
 	BuildArgs      map[string]string
 	Secrets        map[string][]byte
+	SSHIDs         []string
 	CacheIn        []string
 	CacheOut       []string
 	Outputs        []string
@@ -243,6 +248,10 @@ func NewBuildOpts(ctx context.Context, basePath string, contextMap map[string][]
 	if err != nil {
 		return nil, err
 	}
+	sshIDs, err := parseSSHIDs(contextMap)
+	if err != nil {
+		return nil, err
+	}
 	cacheIn := contextMap[KeyCacheIn]
 	cacheOut := contextMap[KeyCacheOut]
 	outputs := contextMap[KeyOutput]
@@ -342,6 +351,7 @@ func NewBuildOpts(ctx context.Context, basePath string, contextMap map[string][]
 		Labels:         labels,
 		BuildArgs:      buildArgs,
 		Secrets:        secrets,
+		SSHIDs:         sshIDs,
 		CacheIn:        cacheIn,
 		CacheOut:       cacheOut,
 		Outputs:        outputs,
