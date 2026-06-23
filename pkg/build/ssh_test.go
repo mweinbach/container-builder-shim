@@ -22,6 +22,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/apple/container-builder-shim/pkg/fssync"
@@ -119,13 +120,17 @@ func TestSessionAttachablesWithSSHRegistersAgentProvider(t *testing.T) {
 }
 
 func TestSessionAttachablesWithSSHRejectsMissingSocket(t *testing.T) {
-	t.Setenv(sshAuthSockEnv, filepath.Join(t.TempDir(), "missing.sock"))
+	path := filepath.Join(t.TempDir(), "missing-private-agent.sock")
+	t.Setenv(sshAuthSockEnv, path)
 	_, err := sessionAttachables(&BOpts{
 		FSSync: &fssync.FSSyncProxy{},
 		SSHIDs: []string{"default"},
 	})
 	if !errors.Is(err, ErrSSHAgentSocketUnavailable) {
 		t.Fatalf("sessionAttachables() error = %v, want ErrSSHAgentSocketUnavailable", err)
+	}
+	if strings.Contains(err.Error(), path) || strings.Contains(err.Error(), "missing-private-agent") {
+		t.Fatalf("sessionAttachables() error leaked the private socket path: %v", err)
 	}
 }
 
@@ -153,6 +158,9 @@ func TestSessionAttachablesWithSSHRejectsRegularFile(t *testing.T) {
 	})
 	if !errors.Is(err, ErrSSHAgentSocketUnavailable) {
 		t.Fatalf("sessionAttachables() error = %v, want ErrSSHAgentSocketUnavailable", err)
+	}
+	if strings.Contains(err.Error(), path) || strings.Contains(err.Error(), "private-key") {
+		t.Fatalf("sessionAttachables() error leaked the rejected source path: %v", err)
 	}
 }
 

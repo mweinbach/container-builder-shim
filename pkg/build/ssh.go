@@ -90,14 +90,14 @@ func newSSHAgentProvider(ids []string, socketPath string) (session.Attachable, e
 	}
 
 	if socketPath == "" {
-		return nil, fmt.Errorf("%w: %s is not set", ErrSSHAgentSocketUnavailable, sshAuthSockEnv)
+		return nil, fmt.Errorf("%w: agent environment is not set", ErrSSHAgentSocketUnavailable)
 	}
 	info, err := os.Lstat(socketPath)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %s: %v", ErrSSHAgentSocketUnavailable, socketPath, err)
+		return nil, fmt.Errorf("%w: agent endpoint cannot be inspected", ErrSSHAgentSocketUnavailable)
 	}
 	if info.Mode()&os.ModeSocket == 0 {
-		return nil, fmt.Errorf("%w: %s is not a Unix socket", ErrSSHAgentSocketUnavailable, socketPath)
+		return nil, fmt.Errorf("%w: agent endpoint is not a Unix socket", ErrSSHAgentSocketUnavailable)
 	}
 
 	configs := make([]sshprovider.AgentConfig, 0, len(validated))
@@ -110,7 +110,7 @@ func newSSHAgentProvider(ids []string, socketPath string) (session.Attachable, e
 
 	provider, err := sshprovider.NewSSHAgentProvider(configs)
 	if err != nil {
-		return nil, fmt.Errorf("create SSH agent provider: %w", err)
+		return nil, fmt.Errorf("%w: provider initialization failed", ErrSSHAgentSocketUnavailable)
 	}
 	return provider, nil
 }
